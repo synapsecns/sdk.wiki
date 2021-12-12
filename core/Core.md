@@ -2,9 +2,9 @@
 
 ## Contents
 
-- [Installation/General usage of the NPM module](./installation/Installation.md)
-- [Networks](./networks)
-    - [ChainId](./networks/ChainId.md)
-    - [Networks](./networks/Networks.md)
-- [Tokens](./tokens)
-    - [Token class](./tokens/Token.md)
+- [Installation/General usage of the NPM module](https://github.com/synapsecns/sdk/wiki/Installation)
+- Networks
+  - [ChainId namespace](https://github.com/synapsecns/sdk/wiki/ChainId)
+  - [Networks namespace](https://github.com/synapsecns/sdk/wiki/Networks)
+- Tokens
+  - [Token class](https://github.com/synapsecns/sdk/wiki/Token)
