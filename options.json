@@ -8,15 +8,15 @@
     "exclude": [],
     "order": [
       "Home.md",
-      "Core: Installation.md",
-      "Networks: ChainId.md",
-      "Networks: Networks.md",
-      "Bridge: SynapseBridge.md",
-      "Types: Token.md"
+      "Core:-Installation.md",
+      "Networks:-ChainId.md",
+      "Networks:-Networks.md",
+      "Types:-Token.md",
+      "Bridge:-SynapseBridge.md"
     ]
   },
   "separator": ":-",
-  "linkTemplate": "./%s.md",
+  "linkTemplate": "./%s",
   "menuFile": "_Sidebar.md",
   "multilang": false,
   "menuOnly": true
