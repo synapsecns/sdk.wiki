@@ -16,7 +16,7 @@
     ]
   },
   "separator": ":-",
-  "linkTemplate": "./%s",
+  "linkTemplate": "./%s.md",
   "menuFile": "_Sidebar.md",
   "multilang": false,
   "menuOnly": true
