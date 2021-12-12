@@ -42,8 +42,8 @@ A network contains the following read-only attributes:
 
 - `name` (`string`) - The primary or official name of the network, for example "Binance Smart Chain"
 - `chainCurrency` (`string`) - The native currency symbol for this network. Examples: "BNB" on Binance Smart Chain, "AVAX" on Avalanche.
-- `chainId` (`number`) - The network's Chain ID. For pre-defined `Network` instances, this will use a constant defined in the [ChainId](./ChainId.md) namespace.
-- `tokens` ([`Token[]`](../tokens/Token.md)]) - An array containing [Token](../tokens/Token.md) instances for all tokens which the Synapse Protocol supports on this network.
+- `chainId` (`number`) - The network's Chain ID. For pre-defined `Network` instances, this will use a constant defined in the [ChainId](https://github.com/synapsecns/sdk/wiki/ChainId) namespace.
+- `tokens` ([`Token[]`](https://github.com/synapsecns/sdk/wiki/Token)) - An array containing [Token](https://github.com/synapsecns/sdk/wiki/Token) instances for all tokens which the Synapse Protocol supports on this network.
 - `tokenAddresses` (`string[]`) - An array of strings containing the actual, on-chain address of all entries in `tokens`.
 
 The `Network` class also provides the following functions:
@@ -51,7 +51,7 @@ The `Network` class also provides the following functions:
 - `supportsToken`
   - Returns `true` if the `Token` passed to it is supported by the Synapse Protocol on the given network.
   - Params:
-    - `token: Token` - A [Token](../tokens/Token.md) instance 
+    - `token: Token` - A [Token](https://github.com/synapsecns/sdk/wiki/Token) instance 
   - Returns: 
     - `boolean`
     - `true` if `token` is supported for use on the network by the Synapse Protocol, `false` otherwise
@@ -139,7 +139,7 @@ are supported and useable on the Synapse Protocol.
   - Returns true if the passed token is supported by the Synapse Protocol on the passed network.
   - Params:
     - `network: Network | BigNumberish` - This param can be either a Network instance, or the Chain ID of a Synapse Protocol-supported network.
-    - `token: Token` - A [Token](../tokens/Token.md) instance to check network support for.
+    - `token: Token` - A [Token](https://github.com/synapsecns/sdk/wiki/Token) instance to check network support for.
   - Returns: 
     - `boolean`
     - `true` if `token` is supported by the Synapse Protocol on `network`, `false` otherwise.
