@@ -10,13 +10,13 @@ it is very helpful to know what to prioritize.
 
 ## Contents
 
-- [Core](./core)
-  - [Installation/General usage of the NPM module](./core/installation/Installation.md)
-  - [Networks](./core/networks)
-    - [ChainId namespace](./core/networks/ChainId.md)
-    - [Networks namespace](./core/networks/Networks.md)
-  - [Tokens](./core/tokens)
-    - [Token class](./core/tokens/Token.md)
-- [Bridge](./bridge)
-  - [Bridge and SynapseBridge](./bridge/Bridge.md): Provides basic information about the `Bridge` namespace, 
+- [Core](https://github.com/synapsecns/sdk/wiki/core/Core.md)
+  - [Installation/General usage of the NPM module](https://github.com/synapsecns/sdk/wiki/core/installation/Installation.md)
+  - [Networks](https://github.com/synapsecns/sdk/wiki/core/networks)
+    - [ChainId namespace](https://github.com/synapsecns/sdk/wiki/core/networks/ChainId.md)
+    - [Networks namespace](https://github.com/synapsecns/sdk/wiki/core/networks/Networks.md)
+  - [Tokens](https://github.com/synapsecns/sdk/wiki/core/tokens)
+    - [Token class](https://github.com/synapsecns/sdk/wiki/core/tokens/Token.md)
+- [Bridge](https://github.com/synapsecns/sdk/wiki/bridge)
+  - [Bridge and SynapseBridge](https://github.com/synapsecns/sdk/wiki/bridge/Bridge.md): Provides basic information about the `Bridge` namespace, 
   as well as the `SynapseBridge` class contained within it, along with examples for using said class.
