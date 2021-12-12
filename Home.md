@@ -1,4 +1,4 @@
-# Synapse Protocol SDK WIKI
+# Synapse Protocol SDK Wiki
 
 This wiki contains documentation for the Synapse Protocol NodeJS SDK.
 
@@ -10,7 +10,7 @@ it is very helpful to know what to prioritize.
 
 ## Contents
 
-- [Core](https://github.com/synapsecns/sdk/wiki/core/Core.md)
+- Core
   - [Installation/General usage of the NPM module](https://github.com/synapsecns/sdk/wiki/Installation)
   - Networks
     - [ChainId namespace](https://github.com/synapsecns/sdk/wiki/ChainId)
