@@ -1,5 +1,3 @@
-# FAQ and common issues
-
 ### I'm encountering [some random error]!
 
 Make sure that the version of NodeJS being used for your project is Node v16 or greater. @synapsecns/sdk is only tested

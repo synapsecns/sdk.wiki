@@ -1,5 +1,3 @@
-# Token
-
 `Token` is a class which can represent any ERC20-compatible token on any given network, and is a data class.
 
 The Synapse Protocol SDK provides pre-defined `Token` instances for all tokens supported by the Synapse Protocol on all supported networks

@@ -1,6 +1,4 @@
-# Bridge
-
-`namespace Bridge` contains the class `SynapseBridge`, which wraps specific interactions with Synapse Bridge contracts on 
+`namespace Bridge` exclusively provides the class `SynapseBridge`, which wraps specific interactions with Synapse Bridge contracts on 
 supported chains.
 
 Currently, `Bridge.SynapseBridge` wraps the following interactions:
@@ -8,11 +6,6 @@ Currently, `Bridge.SynapseBridge` wraps the following interactions:
 - Determining if a swap/bridge between one chain/token to another chain/token is supported
 - Output estimation from one chain/token to another chain/token
 - Initiating Bridge transactions from any supported chain/token to any supported chain/token
-
-
-## Notes
-Note that for transactions on the Boba Mainnet, the SDK will automatically populate the `gasLimit` and `gasPrice` fields.
-This is not the case for any other chain at this time. 
 
 ## Examples
 

@@ -1,5 +1,3 @@
-# Networks
-
 The `Networks` namespace provides constants and functions for working with blockchain networks supported by the SDK. 
 
 ## Import
