@@ -43,6 +43,9 @@ are supported and useable on the Synapse Protocol.
 - `ETH` (Ethereum mainnet)
   - Value: `1`
 
+- `OPTIMISM` (Optimism mainnet)
+  - Value: `10`
+
 - `BSC` (Binance Smart Chain mainnet)
   - Value: `56`
 
@@ -89,4 +92,4 @@ are supported and useable on the Synapse Protocol.
   - Returns an array of `numbers` corresponding to the chain ids of all networks supported by the Synapse Protocol.
   - Returns:
     - `number[]`
-    - Array which contains the pre-defined chain id constants `ETH`, `BSC`, `POLYGON`, `FANTOM`, `BOBA`, `MOONRIVER`, `ARBITRUM`, `AVALANCHE`, and `HARMONY`.
+    - Array which contains the pre-defined chain id constants `ETH`, `OPTIMISM`, `BSC`, `POLYGON`, `FANTOM`, `BOBA`, `MOONRIVER`, `ARBITRUM`, `AVALANCHE`, and `HARMONY`.

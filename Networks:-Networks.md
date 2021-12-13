@@ -68,6 +68,12 @@ are supported and useable on the Synapse Protocol.
     - `chainId:        ChainId.ETH`
     - `chainCurrency: "ETH"`
 
+- `OPTIMISM`
+  - Constructor params:
+    - `name:          "Optimism"`
+    - `chainId:        ChainId.OPTIMISM`
+    - `chainCurrency: "ETH"`
+
 - `BSC`
   - Constructor params:
     - `name:          "Binance Smart Chain"`
@@ -145,4 +151,4 @@ are supported and useable on the Synapse Protocol.
   - Returns an array of `Network` instances corresponding to all networks supported by the Synapse Protocol.
   - Returns:
     - `Network[]`
-    - Array which contains the pre-defined `Network` instances `ETH`, `BSC`, `POLYGON`, `FANTOM`, `BOBA`, `MOONRIVER`, `ARBITRUM`, `AVALANCHE`, and `HARMONY`.
+    - Array which contains the pre-defined `Network` instances `ETH`, `OPTIMISM`, `BSC`, `POLYGON`, `FANTOM`, `BOBA`, `MOONRIVER`, `ARBITRUM`, `AVALANCHE`, and `HARMONY`.
