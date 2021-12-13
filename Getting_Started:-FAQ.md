@@ -1,4 +1,4 @@
-# Common Issues
+# FAQ and common issues
 
 ### I'm encountering [some random error]!
 
