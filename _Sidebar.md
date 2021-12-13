@@ -2,11 +2,12 @@
   * Getting Started
     * [Installation](./Getting%20Started%3A-Installation)
     * [FAQ](./Getting%20Started%3A-FAQ)
-  * Networks
-    * [ChainId](./Networks%3A-ChainId)
-    * [Networks](./Networks%3A-Networks)
-  * Types
-    * [Token](./Types%3A-Token)
+  * Core
+    * Networks
+      * [ChainId](./Networks%3A-ChainId)
+      * [Networks](./Networks%3A-Networks)
+    * Types
+      * [Token](./Types%3A-Token)
   * Bridge
     * [SynapseBridge](./Bridge%3A-SynapseBridge)
 
