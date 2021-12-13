@@ -1,7 +1,7 @@
   * [Home](./Home)
   * Getting Started
-    * [Installation](./Getting_Started%3A-Installation)
-    * [FAQ](./Getting_Started%3A-FAQ)
+    * [Installation](./Getting%20Started%3A-Installation)
+    * [FAQ](./Getting%20Started%3A-FAQ)
   * Networks
     * [ChainId](./Networks%3A-ChainId)
     * [Networks](./Networks%3A-Networks)
