@@ -10,8 +10,10 @@ it is very helpful to know what to prioritize.
 
 ## Contents
 
+- Getting Started
+  - [Installation](https://github.com/synapsecns/sdk/wiki/Getting%20Started%3A-Installation)
+  - [FAQ/Common Issues](https://github.com/synapsecns/sdk/wiki/Getting%20Started%3A-FAQ)
 - Core
-  - [Installation/General usage of the NPM module](https://github.com/synapsecns/sdk/wiki/Installation)
   - Networks
     - [ChainId namespace](https://github.com/synapsecns/sdk/wiki/ChainId)
     - [Networks namespace](https://github.com/synapsecns/sdk/wiki/Networks)
