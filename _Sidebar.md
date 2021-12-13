@@ -1,6 +1,7 @@
   * [Home](./Home)
-  * Core
-    * [Installation](./Core%3A-Installation)
+  * Getting Started
+    * [Common Issues](./Getting Started%3A-Common Issues)
+    * [Installation](./Getting Started%3A-Installation)
   * Networks
     * [ChainId](./Networks%3A-ChainId)
     * [Networks](./Networks%3A-Networks)

@@ -8,7 +8,8 @@
     "exclude": [],
     "order": [
       "Home.md",
-      "Core:-Installation.md",
+      "Getting Started:-Common Issues.md",
+      "Getting Started:-Installation.md",
       "Networks:-ChainId.md",
       "Networks:-Networks.md",
       "Types:-Token.md",
