@@ -1,0 +1,166 @@
+This page contains all tokens currently exported from the `Tokens` namespace in `@synapseprotocol/sdk`.
+
+### Tokens
+
+- `DAI`
+  - name:         Dai
+  - symbol:       DAI
+  - Available on:
+    - Ethereum Mainnet
+    - Binance Smart Chain
+    - Polygon
+    - Boba
+    - Arbitrum
+    - Avalanche
+    - Harmony ONE
+
+- `BUSD`
+  - name:        Binance USD
+  - symbol:      BUSD
+  - Available on:
+    - Binance Smart Chain
+
+- `USDC`
+  - name:   USD Circle
+  - symbol: USDC
+  - Available on:
+    - Ethereum Mainnet
+    - Binance Smart Chain
+    - Polygon
+    - Fantom
+    - Boba
+    - Arbitrum
+    - Avalanche
+    - Harmony ONE
+
+- `USDT`
+  - name:     USD Tether
+  - symbol:   USDT
+  - Available on:
+    - Ethereum Mainnet
+    - Binance Smart Chain
+    - Polygon
+    - Fantom
+    - Boba
+    - Arbitrum
+    - Avalanche
+    - Harmony ONE
+
+- `UST`
+  - symbol:       UST
+  - name:         TerraUSD
+  - Available on:
+    - Binance Smart Chain
+
+- `MIM`
+  - name:         MIM
+  - symbol:       MIM
+  - Available on:
+    - Fantom
+
+- `WETH`
+  - name:         Wrapped ETH
+  - symbol:       WETH
+  - Available on:
+    - Ethereum Mainnet
+    - Optimism
+    - Boba
+    - Arbitrum
+
+- `WETH_E`
+  - name: Wrapped Ether
+  - symbol: WETH.e
+  - Available on:
+    - Avalanche
+
+- `SYN`
+  - name:        Synapse
+  - symbol:      SYN
+  - Available on:
+    - Ethereum Mainnet
+    - Optimism
+    - Binance Smart Chain
+    - Polygon
+    - Fantom
+    - Boba
+    - Moonriver
+    - Arbitrum
+    - Avalanche
+    - Harmony ONE
+
+- `NUSD`
+  - name:        Synapse nUSD
+  - symbol:      nUSD
+  - Available on:
+    - Ethereum Mainnet
+    - Binance Smart Chain
+    - Polygon
+    - Fantom
+    - Boba
+    - Arbitrum
+    - Avalanche
+    - Harmony ONE
+
+- `NETH`
+  - name:        Synapse nETH
+  - symbol:      nETH
+  - Available on:
+    - Optimism
+    - Boba
+    - Arbitrum
+    - Avalanche
+    
+
+- `FRAX`
+  - name:   Frax
+  - symbol: FRAX
+  - Available on:
+    - Ethereum Mainnet 
+    - Moonriver
+
+- `SYN_FRAX`
+  - name:   Synapse Frax
+  - symbol: synFRAX
+  - Available on:
+    - Moonriver
+
+- `HIGH`
+  - name:    Highstreet
+  - symbol:  HIGH
+  - Available on:
+    - Ethereum Mainnet
+    - Binance Smart Chain
+
+- `JUMP`
+  - name:    HyperJump
+  - symbol:  JUMP
+  - Available on:
+    - Binance Smart Chain
+    - Fantom
+
+- `DOG`
+  - name:    The Doge NFT
+  - symbol:  DOG
+  - Available on:
+    - Ethereum mainnet
+    - Binance Smart Chain
+    - Polygon
+
+- `NFD`
+  - name:   Feisty Doge
+  - symbol: NFD
+  - Available on:
+    - Binance Smart Chain
+    - Polygon
+    - Avalanche
+
+- `GOHM`
+  - name:   Olympus DAO
+  - symbol: gOHM
+  - Available on:
+    - Ethereum Mainnet
+    - Polygon
+    - Fantom
+    - Arbitrum
+    - Avalanche
+    - Moonriver
