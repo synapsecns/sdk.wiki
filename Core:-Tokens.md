@@ -12,6 +12,7 @@ This page contains all tokens currently exported from the `Tokens` namespace in 
     - Boba
     - Arbitrum
     - Avalanche
+    - Aurora
     - Harmony ONE
 
 - `BUSD`
@@ -31,6 +32,7 @@ This page contains all tokens currently exported from the `Tokens` namespace in 
     - Boba
     - Arbitrum
     - Avalanche
+    - Aurora
     - Harmony ONE
 
 - `USDT`
@@ -44,6 +46,7 @@ This page contains all tokens currently exported from the `Tokens` namespace in 
     - Boba
     - Arbitrum
     - Avalanche
+    - Aurora
     - Harmony ONE
 
 - `UST`
@@ -73,6 +76,18 @@ This page contains all tokens currently exported from the `Tokens` namespace in 
   - Available on:
     - Avalanche
 
+- `ONE_ETH`
+  - name: Harmony 1ETH
+  - symbol: 1ETH
+  - Available on:
+    - Harmony ONE
+
+- `FTM_ETH`
+  - name: Wrapped ETH
+  - symbol: ETH
+  - Available on:
+    - Fantom
+
 - `SYN`
   - name:        Synapse
   - symbol:      SYN
@@ -83,9 +98,11 @@ This page contains all tokens currently exported from the `Tokens` namespace in 
     - Polygon
     - Fantom
     - Boba
+    - Moonbeam
     - Moonriver
     - Arbitrum
     - Avalanche
+    - Aurora
     - Harmony ONE
 
 - `NUSD`
@@ -99,6 +116,7 @@ This page contains all tokens currently exported from the `Tokens` namespace in 
     - Boba
     - Arbitrum
     - Avalanche
+    - Aurora
     - Harmony ONE
 
 - `NETH`
@@ -106,23 +124,31 @@ This page contains all tokens currently exported from the `Tokens` namespace in 
   - symbol:      nETH
   - Available on:
     - Optimism
+    - Fantom
     - Boba
+    - Moonbeam
     - Arbitrum
     - Avalanche
+    - Harmony ONE
     
 
 - `FRAX`
   - name:   Frax
   - symbol: FRAX
   - Available on:
-    - Ethereum Mainnet 
+    - Ethereum Mainnet
+    - Moonbeam
     - Moonriver
+    - Harmony ONE
 
 - `SYN_FRAX`
   - name:   Synapse Frax
   - symbol: synFRAX
   - Available on:
+    - Fantom
+    - Moonbeam
     - Moonriver
+    - Harmony ONE
 
 - `HIGH`
   - name:    Highstreet
@@ -159,8 +185,40 @@ This page contains all tokens currently exported from the `Tokens` namespace in 
   - symbol: gOHM
   - Available on:
     - Ethereum Mainnet
+    - Binance Smart Chain
     - Polygon
     - Fantom
+    - Boba
+    - Moonbeam
+    - Moonriver
     - Arbitrum
     - Avalanche
+    - Harmony
+
+- `SOLAR`
+  - name: Vested SolarBeam
+  - symbol: veSOLAR
+  - Available on:
+    - Moonbeam
+    - Moonriver
+
+- `GMX`
+  - name: GMX
+  - symbol: GMX
+  - Available on:
+    - Arbitrum
+    - Avalanche
+
+- `WAVAX`
+  - name: Wrapped AVAX
+  - symbol: WAVAX
+  - Available on:
+    - Moobeam
+    - Avalanche
+
+- `WMOVR`
+  - name: Wrapped MOVR
+  - symbol: WMOVR
+  - Available on:
+    - Moonbeam
     - Moonriver
