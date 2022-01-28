@@ -98,6 +98,12 @@ are supported and useable on the Synapse Protocol.
     - `chainId:       ChainId.BOBA`
     - `chainCurrency: "ETH"`
 
+- `MOONBEAM`
+  - Constructor params:
+    - `name:          "Moonbeam"`
+    - `chainId:       ChainId.MOONBEAM`
+    - `chainCurrency: "GLMR"`
+
 - `MOONRIVER`
   - Constructor params:
     - `name:          "Moonriver"`
@@ -115,6 +121,12 @@ are supported and useable on the Synapse Protocol.
     - `name:          "Avalanche C-Chain"`
     - `chainId:        ChainId.AVALANCHE`
     - `chainCurrency: "AVAX"`
+
+- `AURORA`
+  - Constructor params:
+    - `name:          "Aurora"`
+    - `chainId:        ChainId.AURORA`
+    - `chainCurrency: "aETH"`
 
 - `HARMONY`
   - Constructor params:
@@ -151,4 +163,4 @@ are supported and useable on the Synapse Protocol.
   - Returns an array of `Network` instances corresponding to all networks supported by the Synapse Protocol.
   - Returns:
     - `Network[]`
-    - Array which contains the pre-defined `Network` instances `ETH`, `OPTIMISM`, `BSC`, `POLYGON`, `FANTOM`, `BOBA`, `MOONRIVER`, `ARBITRUM`, `AVALANCHE`, and `HARMONY`.
+    - Array which contains the pre-defined `Network` instances `ETH`, `OPTIMISM`, `BSC`, `POLYGON`, `FANTOM`, `BOBA`, `MOONBEAM`, `MOONRIVER`, `ARBITRUM`, `AVALANCHE`, `AURORA`, and `HARMONY`.

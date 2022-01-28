@@ -58,6 +58,9 @@ are supported and useable on the Synapse Protocol.
 - `BOBA` (Boba mainnet)
   - Value: `288`
 
+- `MOONBEAM` (Moonbeam mainnet)
+  - Value: `1284`
+
 - `MOONRIVER` (Moonriver mainnet)
   - Value: `1285`
 
@@ -66,6 +69,9 @@ are supported and useable on the Synapse Protocol.
   
 - `AVALANCHE` (Avalanche C-Chain mainnet)
   - Value: `43114`
+
+- `AURORA` (Aurora mainnet)
+  - Value: `1313161554`
   
 - `HARMONY` (Harmony mainnet)
   - Value: `1666600000`
@@ -92,4 +98,4 @@ are supported and useable on the Synapse Protocol.
   - Returns an array of `numbers` corresponding to the chain ids of all networks supported by the Synapse Protocol.
   - Returns:
     - `number[]`
-    - Array which contains the pre-defined chain id constants `ETH`, `OPTIMISM`, `BSC`, `POLYGON`, `FANTOM`, `BOBA`, `MOONRIVER`, `ARBITRUM`, `AVALANCHE`, and `HARMONY`.
+    - Array which contains the pre-defined chain id constants `ETH`, `OPTIMISM`, `BSC`, `POLYGON`, `FANTOM`, `BOBA`, `MOONBEAM`, `MOONRIVER`, `ARBITRUM`, `AVALANCHE`, `AURORA`, and `HARMONY`.
