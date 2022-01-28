@@ -20,5 +20,5 @@ it is very helpful to know what to prioritize.
   - Tokens
     - [Token class](https://github.com/synapsecns/sdk/wiki/Token)
 - Bridge
-  - [Bridge and SynapseBridge](https://github.com/synapsecns/sdk/wiki/Bridge): Provides basic information about the `Bridge` namespace, 
+  - [Bridge and SynapseBridge](https://github.com/synapsecns/sdk/wiki/Bridge%3A-SynapseBridge): Provides basic information about the `Bridge` namespace, 
   as well as the `SynapseBridge` class contained within it, along with examples for using said class.

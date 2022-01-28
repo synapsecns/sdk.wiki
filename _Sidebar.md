@@ -8,7 +8,8 @@
       * [Networks](./Networks%3A-Networks)
     * Types
       * [Token](./Types%3A-Token)
-    * [Tokens](./Core%3A-Tokens)
+    * Common
+      * [Tokens](./Core%3A-Tokens)
   * Bridge
     * [SynapseBridge](./Bridge%3A-SynapseBridge)
 
