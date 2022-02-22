@@ -137,30 +137,39 @@ are supported and useable on the Synapse Protocol.
 
 ## Exported functions
 
+- `networkName`:
+  - Returns the canonical name of the passed Chain ID, if supported by the SDK.
+  - Params:
+    - `chainId: number`
+  - Returns:
+    - `string`
+      - Canonical name of the passed Chain, if supported.
 - `fromChainId`
   - Returns a `Network` instance based on the passed Chain ID, if it corresponds to a network which is known and supported by the Synapse Protocol.
   - Params:
-    - `chainId: BigNumberish`
+    - `chainId: number`
   - Returns:
-  - `Network`
-  - `Network` instance if it corresponds to a supported network, or null.
+    - `Network`
+      - `Network` instance if it corresponds to a supported network, or null.
 - `tokensForNetwork`
   - Returns the array of `Token`s which are supported by the Synapse Protocol on a given network, based on the passed Chain ID.
   - Params:
-    - `chainId: BigNumberish`
+    - `chainId: number`
   - Returns: 
     - `Token[]` 
-    - Array of Tokens supported for use on the network respective to `chainId` (if `chainId` corresponds to a supported network), or null.
+      - Array of Tokens supported for use on the network respective to `chainId` (if `chainId` corresponds to a supported network), or null.
 - `networkSupportsToken`
   - Returns true if the passed token is supported by the Synapse Protocol on the passed network.
   - Params:
-    - `network: Network | BigNumberish` - This param can be either a Network instance, or the Chain ID of a Synapse Protocol-supported network.
-    - `token: Token` - A [Token](https://github.com/synapsecns/sdk/wiki/Token) instance to check network support for.
+    - `network: Network | number` 
+      - This param can be either a Network instance, or the Chain ID of a Synapse Protocol-supported network.
+    - `token: Token` 
+      - A [Token](https://github.com/synapsecns/sdk/wiki/Token) instance to check network support for.
   - Returns: 
     - `boolean`
-    - `true` if `token` is supported by the Synapse Protocol on `network`, `false` otherwise.
+      - `true` if `token` is supported by the Synapse Protocol on `network`, `false` otherwise.
 - `supportedNetworks`
   - Returns an array of `Network` instances corresponding to all networks supported by the Synapse Protocol.
   - Returns:
     - `Network[]`
-    - Array which contains the pre-defined `Network` instances `ETH`, `OPTIMISM`, `BSC`, `POLYGON`, `FANTOM`, `BOBA`, `MOONBEAM`, `MOONRIVER`, `ARBITRUM`, `AVALANCHE`, `AURORA`, and `HARMONY`.
+      - Array which contains the pre-defined `Network` `ETH`, `OPTIMISM`, `CRONOS`, `BSC`, `POLYGON`, `FANTOM`, `BOBA`, `METIS`, `MOONBEAM`, `MOONRIVER`, `ARBITRUM`, `AVALANCHE`, `AURORA`, and `HARMONY`.

@@ -1,21 +1,21 @@
-The `ChainId` namespace provides constants of Chain IDs for blockchains supported by the SDK.
+The `ChainId` enum provides constants of Chain IDs for blockchains supported by the SDK.
 
-All Chain IDs defined in this namespace are exported as the standard JS `number` type. This is to enable simple interoperability of these values between various codebases. 
+All Chain IDs defined in this namespace are of the standard JS `number` type. This is to enable simple interoperability of these values between various codebases. 
 
 ## Import
-The ChainId namespace can be imported like so:
+ChainId can be imported like so:
 
 ```typescript
 import { ChainId } from "@synapseprotocol/sdk";
 
 // or, for potentially better tree shaking:
-import { ChainId } from "@synapseprotocol/sdk/common";
+import { ChainId } from "@synapseprotocol/sdk/common/chainid";
 ```
 
 ## Example Usage
 ```typescript
 import { ChainId } from "@synapseprotocol/sdk";
-import { BigNumberish } from "@ethersproject/bignumber";
+import { BigNumber, BigNumberish } from "@ethersproject/bignumber";
 
 // Check a normal `number` argument against a known Chain ID.
 function example(chainId: number) {
@@ -27,7 +27,7 @@ function example(chainId: number) {
 // Check a BigNumberish (which could be a whole host of types)
 // against a known Chain ID.
 function example2(chainId: BigNumberish) {
-  let paramAsNum = ChainId.asNumber(chainId);
+  let paramAsNum = BigNumber.from(chainId).toNumber();
   
   if (paramAsNum === ChainId.FANTOM) {
     console.log(`${paramAsNum} is the Chain ID of the Fantom network!`);
@@ -37,7 +37,7 @@ function example2(chainId: BigNumberish) {
 
 ## Supported Chain IDs
 
-All of the below are standard NodeJS `number`s, exported as constants from the `ChainId` namespace. All of these Chain IDs
+All of the below are standard NodeJS `number`s, exported as members of the `ChainId` enum. All of these Chain IDs
 are supported and useable on the Synapse Protocol.
 
 - `ETH` (Ethereum mainnet)
@@ -45,6 +45,9 @@ are supported and useable on the Synapse Protocol.
 
 - `OPTIMISM` (Optimism mainnet)
   - Value: `10`
+
+- `CRONOS` (Cronos mainnet)
+  - Value: `25`
 
 - `BSC` (Binance Smart Chain mainnet)
   - Value: `56`
@@ -57,6 +60,9 @@ are supported and useable on the Synapse Protocol.
 
 - `BOBA` (Boba mainnet)
   - Value: `288`
+
+- `METIS` (Metis Mainnet)
+  - Value: `1088`
 
 - `MOONBEAM` (Moonbeam mainnet)
   - Value: `1284`
@@ -78,24 +84,8 @@ are supported and useable on the Synapse Protocol.
 
 ## Functions
 
-- `asBigNumber`
-  - Converts the passed `BigNumberish` into a `BigNumber`. 
-  - Params:
-    - `n: BigNumberish`
-  - Returns: 
-    - `BigNumber`
-    - `n` casted into a `BigNumber` instance.
-
-- `asBigNumber`
-  - Converts the passed `BigNumberish` into a `number`. 
-  - Params:
-    - `n: BigNumberish`
-  - Returns: 
-    - `number`
-    - `n` returned as a standard NodeJS `number`.
-
 - `supportedChainIds`
   - Returns an array of `numbers` corresponding to the chain ids of all networks supported by the Synapse Protocol.
   - Returns:
     - `number[]`
-    - Array which contains the pre-defined chain id constants `ETH`, `OPTIMISM`, `BSC`, `POLYGON`, `FANTOM`, `BOBA`, `MOONBEAM`, `MOONRIVER`, `ARBITRUM`, `AVALANCHE`, `AURORA`, and `HARMONY`.
+      - Array which contains the pre-defined chain id enum members `ETH`, `OPTIMISM`, `CRONOS`, `BSC`, `POLYGON`, `FANTOM`, `BOBA`, `METIS`, `MOONBEAM`, `MOONRIVER`, `ARBITRUM`, `AVALANCHE`, `AURORA`, and `HARMONY`.
