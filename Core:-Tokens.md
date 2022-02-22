@@ -94,10 +94,12 @@ This page contains all tokens currently exported from the `Tokens` namespace in 
   - Available on:
     - Ethereum Mainnet
     - Optimism
+    - Cronos
     - Binance Smart Chain
     - Polygon
     - Fantom
     - Boba
+    - Metis
     - Moonbeam
     - Moonriver
     - Arbitrum
@@ -110,10 +112,12 @@ This page contains all tokens currently exported from the `Tokens` namespace in 
   - symbol:      nUSD
   - Available on:
     - Ethereum Mainnet
+    - Cronos
     - Binance Smart Chain
     - Polygon
     - Fantom
     - Boba
+    - Metis
     - Arbitrum
     - Avalanche
     - Aurora
@@ -185,10 +189,13 @@ This page contains all tokens currently exported from the `Tokens` namespace in 
   - symbol: gOHM
   - Available on:
     - Ethereum Mainnet
+    - Optimism
+    - Cronos
     - Binance Smart Chain
     - Polygon
     - Fantom
     - Boba
+    - Metis
     - Moonbeam
     - Moonriver
     - Arbitrum
