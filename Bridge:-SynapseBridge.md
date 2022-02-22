@@ -9,6 +9,10 @@ Currently, `Bridge.SynapseBridge` wraps the following interactions:
 
 ## Examples
 
+For a functional example of integrating `Bridge.SynapseBridge` as well as many other parts of the SDK within a React-based frontend, check out our [react frontend example](https://github.com/synapsecns/sdk/tree/master/examples/frontend), 
+created using [Create React App](https://github.com/facebook/create-react-app). It provides example usages of `Bridge.SynapseBridge` functions using [web3-react](https://github.com/NoahZinsmeister/web3-react) and [Ethers](https://github.com/ethers-io/ethers.js/),
+as well as showcasing the most commonly used aspects of the SDK. 
+
 ```typescript
 import {
     Bridge, 
