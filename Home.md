@@ -20,6 +20,7 @@ as well as showcasing the most commonly used aspects of -- and efficient ways to
 
 - Getting Started
   - [Installation](https://github.com/synapsecns/sdk/wiki/Getting%20Started%3A-Installation)
+  - [Frontend Concepts](https://github.com/synapsecns/sdk/wiki/Getting%20Started%3A-Frontend%20Concepts)
   - [FAQ/Common Issues](https://github.com/synapsecns/sdk/wiki/Getting%20Started%3A-FAQ)
 - Core
   - Networks
