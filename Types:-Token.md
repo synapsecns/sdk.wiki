@@ -26,14 +26,26 @@ Unless otherwise specified, all instance variables are **read only** and set by 
 - `address`
   - Returns the on-chain address of this token respective to the passed Chain ID.
   - Params:
-    - `chainId: number` - Chain ID of the chain for which you want this token's on-chain address.
+    - `chainId: number` 
+      - Chain ID of the chain for which you want this token's on-chain address.
   - Returns:
     - `string`
-    - The on-chain address of this token respective to `network`, or `null` if the token is not supported by the Synapse Protocol on the given network. 
+      - The on-chain address of this token respective to `network`, or `null` if the token is not supported by the Synapse Protocol on the given network. 
 - `decimals`
   - Returns the on-chain decimals value of this token respective to the passed ChainID.
   - Params:
-      - `chainId: number` - Chain ID of the chain for which you want this token's on-chain decimals.
+      - `chainId: number` 
+        - Chain ID of the chain for which you want this token's on-chain decimals.
   - Returns:
       - `number`
-      - The on-chain decimals value of this token respective to `network`, or `null` if the token is not supported by the Synapse Protocol on the given network. 
+        - The on-chain decimals value of this token respective to `network`, or `null` if the token is not supported by the Synapse Protocol on the given network.
+- `valueToWei`
+  - Given an amount of a token in Ether, returns that value represented in units of Wei using the correct decimal precision for the passed Chain Id.
+  - Params:
+    - `ether: BigNumberish`
+      - Some amount of a given token in units of Ether
+    - `chainId: number`
+      - Chain ID is required to ensure proper arithmatic. This is especially important when retrieving the Wei representation of an Ether amount for a token which has different decimal values on different chains, such as USDC and USDT.  
+  - Returns:
+    - `BigNumber`
+      - Wei units representation of the passed amount based on its on-chain `decimals` value for the passed `chainId`.

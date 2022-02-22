@@ -61,7 +61,10 @@ const
     TOKEN_OUT: Token  = Tokens.USDT,
     CHAIN_OUT: number = ChainId.BSC,
     INPUT_AMOUNT_ETHER: string    = "1000",
-    INPUT_AMOUNT_WEI:   BigNumber = TOKEN_IN.valueToWei(INPUT_AMOUNT_ETHER, SOURCE_CHAIN_ID);
+    INPUT_AMOUNT_WEI:   BigNumber = TOKEN_IN.valueToWei(INPUT_AMOUNT_ETHER, SOURCE_CHAIN_ID); 
+    // the Token type provides the `valueToWei()` function, which takes a value in Ether and returns the 
+    // that amount represented in Wei units based on that Token's decimals field for the passed Chain ID.
+    // Never again shall you need to remember on which chains USDC uses 6 decimals and on which it uses 18!  
 
 
 function listSupportedSwaps() {
