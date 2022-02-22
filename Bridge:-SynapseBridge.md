@@ -11,7 +11,7 @@ Currently, `Bridge.SynapseBridge` wraps the following interactions:
 
 For a functional example of integrating `Bridge.SynapseBridge` as well as many other parts of the SDK within a React-based frontend, check out our [react frontend example](https://github.com/synapsecns/sdk/tree/master/examples/frontend), 
 created using [Create React App](https://github.com/facebook/create-react-app). It provides example usages of `Bridge.SynapseBridge` functions using [web3-react](https://github.com/NoahZinsmeister/web3-react) and [Ethers](https://github.com/ethers-io/ethers.js/),
-as well as showcasing the most commonly used aspects of the SDK. 
+as well as showcasing the most commonly used aspects of the SDK.
 
 ```typescript
 import {
@@ -43,7 +43,7 @@ import {
     PopulatedTransaction
 } from "@ethersproject/contracts";
 
-// Use your normal web3 provider here, such as one provided by "@web3-react"
+// Use your normal web3 provider here, such as one provided by "@web3-react". 
 // The PROVIDER constant here is for the purposes of this example only. 
 const PROVIDER: Provider = new JsonRpcProvider("https://api.avax.network/ext/bc/C/rpc");
 
