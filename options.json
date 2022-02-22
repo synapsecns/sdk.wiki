@@ -9,10 +9,12 @@
     "order": [
       "Home.md",
       "Getting Started:-Installation.md",
+      "Getting Started:-Frontend Concepts",
       "Getting Started:-FAQ.md",
       "Networks:-ChainId.md",
       "Networks:-Networks.md",
       "Types:-Token.md",
+      "Core:-Tokens.md",
       "Bridge:-SynapseBridge.md"
     ]
   },
