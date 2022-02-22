@@ -8,6 +8,14 @@ At any given time, this documentation can -- and likely will -- expand and/or ch
 hit us up via Discord or Telegram and let us know. We're likely already working on it and it'll be here soon, but 
 it is very helpful to know what to prioritize. 
 
+## Frontend Integration
+
+Want to jump right in to integrating the Synapse Protocol SDK with your frontend? You're in luck! We have a [Create React App]()-based 
+example frontend, which can be found in the [examples/frontend directory](https://github.com/synapsecns/sdk/tree/master/examples/frontend) of the SDK repository on GitHub.
+
+The example frontend provides fully functional examples of using the Synapse Protocol SDK with React, [web3-react](https://github.com/NoahZinsmeister/web3-react), and [Ethers](https://github.com/ethers-io/ethers.js/),
+as well as showcasing the most commonly used aspects of -- and efficient ways to integrate -- the SDK.
+
 ## Contents
 
 - Getting Started
@@ -15,10 +23,11 @@ it is very helpful to know what to prioritize.
   - [FAQ/Common Issues](https://github.com/synapsecns/sdk/wiki/Getting%20Started%3A-FAQ)
 - Core
   - Networks
-    - [ChainId namespace](https://github.com/synapsecns/sdk/wiki/ChainId)
+    - [ChainId](https://github.com/synapsecns/sdk/wiki/ChainId)
     - [Networks namespace](https://github.com/synapsecns/sdk/wiki/Networks)
   - Tokens
-    - [Token class](https://github.com/synapsecns/sdk/wiki/Token)
+    - [Token type](https://github.com/synapsecns/sdk/wiki/Token)
+    - [Supported tokens](https://github.com/synapsecns/sdk/wiki/Core%3A-Tokens)
 - Bridge
   - [Bridge and SynapseBridge](https://github.com/synapsecns/sdk/wiki/Bridge%3A-SynapseBridge): Provides basic information about the `Bridge` namespace, 
   as well as the `SynapseBridge` class contained within it, along with examples for using said class.
