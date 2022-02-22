@@ -11,6 +11,7 @@ If using yarn: `yarn add @synapseprotocol/sdk@latest`
 
 **@synapseprotocol/sdk** pulls the following dependencies from npm:
 
+- ethers
 - @ethersproject/abi
 - @ethersproject/abstract-signer
 - @ethersproject/bignumber
@@ -20,4 +21,6 @@ If using yarn: `yarn add @synapseprotocol/sdk@latest`
 - @ethersproject/providers
 - @ethersproject/units
 - @ethersproject/wallet
-- ethers
+- dotenv
+- lodash
+- utility-types
