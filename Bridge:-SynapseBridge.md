@@ -11,25 +11,41 @@ Currently, `Bridge.SynapseBridge` wraps the following interactions:
 
 ```typescript
 import {
-    Bridge, 
+    Bridge,
+    Token,
     Tokens, 
     ChainId, 
     Networks,
-    swappableTokens,
+    networkSwapTokensMap,
     NetworkSwappableTokensMap
 } from "@synapseprotocol/sdk";
 
-import {JsonRpcProvider} from "@ethersproject/providers";
-import {parseUnits, formatUnits} from "@ethersproject/units";
 import {BigNumber} from "@ethersproject/bignumber";
-import {ContractTransaction, PopulatedTransaction} from "@ethersproject/contracts";
+
+import {
+    parseUnits, 
+    formatUnits
+} from "@ethersproject/units";
+
 import {Signer} from "@ethersproject/abstract-signer";
 
-// Use your normal web3 provider here. 
-// PROVIDER is for the purposes of this example only. 
-const PROVIDER = new JsonRpcProvider("https://api.avax.network/ext/bc/C/rpc");
+import {
+    Provider,
+    JsonRpcProvider
+} from "@ethersproject/providers";
 
-const NETWORK = Networks.AVALANCHE;
+import {
+    ContractTransaction, 
+    PopulatedTransaction
+} from "@ethersproject/contracts";
+
+// Use your normal web3 provider here, such as one provided by "@web3-react"
+// The PROVIDER constant here is for the purposes of this example only. 
+const PROVIDER: Provider = new JsonRpcProvider("https://api.avax.network/ext/bc/C/rpc");
+
+const 
+    SOURCE_NETWORK  = Networks.AVALANCHE,
+    SOURCE_CHAIN_ID = SOURCE_NETWORK.chainId; // alternatively, use ChainId.AVALANCHE
 
 const SYNAPSE_BRIDGE = new Bridge.SynapseBridge({
     network:  NETWORK,
@@ -37,15 +53,16 @@ const SYNAPSE_BRIDGE = new Bridge.SynapseBridge({
 });
 
 const
-    TOKEN_IN   = Tokens.NUSD,
-    TOKEN_OUT  = Tokens.USDT,
-    CHAIN_OUT  = ChainId.BSC,
-    INPUT_AMOUNT: BigNumber = parseUnits("1000", tokenIn.decimals(NETWORK.chainId)); // 1000 nUSD in Wei format
+    TOKEN_IN:  Token  = Tokens.NUSD,
+    TOKEN_OUT: Token  = Tokens.USDT,
+    CHAIN_OUT: number = ChainId.BSC,
+    INPUT_AMOUNT_ETHER: string    = "1000",
+    INPUT_AMOUNT_WEI:   BigNumber = TOKEN_IN.valueToWei(INPUT_AMOUNT_ETHER, SOURCE_CHAIN_ID);
 
 
 function listSupportedSwaps() {
     // Get an object containing supported output tokens from one chain to all others
-    let fromAvaxSupportedOutputs: NetworkSwappableTokensMap = swappableTokens(ChainId.AVALANCHE);
+    let fromAvaxSupportedOutputs: NetworkSwappableTokensMap = networkSwapTokensMap(ChainId.AVALANCHE);
     /*
     Output structure: { chain id: [ array of Token objects ] }
     
@@ -117,7 +134,7 @@ function listSupportedSwaps() {
      */
     
     
-    let fromAvaxToBSCSupportedOutputs: NetworkSwappableTokensMap = swappableTokens(ChainId.AVALANCHE, ChainId.BSC);
+    let fromAvaxToBSCSupportedOutputs: NetworkSwappableTokensMap = networkSwapTokensMap(ChainId.AVALANCHE, ChainId.BSC);
     /*
     Output (same structure as above):
     {
@@ -152,15 +169,16 @@ function listSupportedSwaps() {
 }
 
 function checkSwapSupported() {
-    let [swapSupported, notSupportedReason] = SYNAPSE_BRIDGE.swapSupported({
-        tokenFrom:  TOKEN_IN,  // token to send from the source chain, in this case nUSD on Avalanche
-        chainIdTo:  CHAIN_OUT, // Chain ID of the destination chain, in this case BSC
-        tokenTo:    TOKEN_OUT, // Token to be received on the destination chain, in this case USDC
+    let {swapSupported, reasonNotSupported} = Bridge.bridgeSwapSupported({
+        chainIdFrom: SOURCE_CHAIN_ID, // Chain ID of the source chain, in this case Avalanche
+        chainIdTo:   CHAIN_OUT,       // Chain ID of the destination chain, in this case BSC
+        tokenFrom:   TOKEN_IN,        // token to send from the source chain, in this case nUSD on Avalanche
+        tokenTo:     TOKEN_OUT,       // Token to be received on the destination chain, in this case USDC
     });
     
     // swapSupported will be `true` if the swap/bridge between tokens on networks is possible,
     // along with an empty string.
-    // If a swap/bridge ISN'T supported, swapSupported will be `false`, and `notSupportedReason`
+    // If a swap/bridge ISN'T supported, swapSupported will be `false`, and `reasonNotSupported`
     // will provide a short reason for why the swap/bridge isn't possible.
 }
 
@@ -171,14 +189,16 @@ function estimateBridgeTokenOutput() {
         tokenFrom:  TOKEN_IN,      // token to send from the source chain, in this case nUSD on Avalanche
         chainIdTo:  CHAIN_OUT,     // Chain ID of the destination chain, in this case BSC
         tokenTo:    TOKEN_OUT,     // Token to be received on the destination chain, in this case USDC
-        amountFrom: INPUT_AMOUNT,
+        amountFrom: INPUT_AMOUNT_WEI,
     })
         .then(({ amountToReceive, bridgeFee }) => {
             let amountOutFormatted = formatUnits(
                 amountToReceive,
                 TOKEN_OUT.decimals(chainOut)
             );
-            console.log(`${amountOutFormatted} USDT will be received on the output chain`)
+            console.log(`${amountOutFormatted} USDT will be received on the output chain`);
+            
+            // You can also use this promise to return the result of estimateBridgeTokenOutput.
         })
         .catch((err) => throw new Error(err.toString()))
 }
@@ -186,7 +206,8 @@ function estimateBridgeTokenOutput() {
 /**
  * Use the following flow if manually constructing and sending transactions is desired.
  * 
- * Note that in this flow, both of the constructed transactions must be sent/executed manually on behalf of the user.
+ * Note that in this flow, both of the constructed transactions must be sent/executed manually on behalf of the user;
+ * how this execution occurs is up to the developer/team and their desired implementation.
  * 
  * If your project maintains some sort of storage for contract approvals such that it's able to determine that an approval
  * transaction isn't necessary in a given context, then there's obviously no need to build or send an otherwise unnecessary 
@@ -195,10 +216,10 @@ function estimateBridgeTokenOutput() {
 async function doBridgeTransaction_manual() {
     // get minimum desired output
     const { amountToReceive } = await SYNAPSE_BRIDGE.estimateBridgeTokenOutput({
-        tokenFrom:  TOKEN_IN,      // token to send from the source chain, in this case nUSD on Avalanche
-        chainIdTo:  CHAIN_OUT,     // Chain ID of the destination chain, in this case BSC
-        tokenTo:    TOKEN_OUT,     // Token to be received on the destination chain, in this case USDC
-        amountFrom: INPUT_AMOUNT,  // Amount of `tokenFrom` being sent
+        tokenFrom:  TOKEN_IN,          // token to send from the source chain, in this case nUSD on Avalanche
+        chainIdTo:  CHAIN_OUT,         // Chain ID of the destination chain, in this case BSC
+        tokenTo:    TOKEN_OUT,         // Token to be received on the destination chain, in this case USDC
+        amountFrom: INPUT_AMOUNT_WEI,  // Amount of `tokenFrom` being sent (in Wei)
     });
     
     let
@@ -220,11 +241,11 @@ async function doBridgeTransaction_manual() {
     // Now, build the actual Bridge transaction to send via web3 (or ethers, or whatever).
     try {
         populatedBridgeTokenTxn = await SYNAPSE_BRIDGE.buildBridgeTokenTransaction({
-            tokenFrom:  TOKEN_IN,        // token to send from the source chain, in this case nUSD on Avalanche
-            chainIdTo:  CHAIN_OUT,       // Chain ID of the destination chain, in this case BSC
-            tokenTo:    TOKEN_OUT,       // Token to be received on the destination chain, in this case USDC
-            amountFrom: INPUT_AMOUNT,    // Amount of `tokenFrom` being sent
-            amountTo:   amountToReceive, // minimum desired amount of `tokenTo` to receive on the destination chain
+            tokenFrom:  TOKEN_IN,         // token to send from the source chain, in this case nUSD on Avalanche
+            chainIdTo:  CHAIN_OUT,        // Chain ID of the destination chain, in this case BSC
+            tokenTo:    TOKEN_OUT,        // Token to be received on the destination chain, in this case USDC
+            amountFrom: INPUT_AMOUNT_WEI, // Amount of `tokenFrom` being sent (in Wei)
+            amountTo:   amountToReceive,  // minimum desired amount of `tokenTo` (in Wei) to receive on the destination chain
         });
     } catch (e) {
         // handle error if one occurs
@@ -242,20 +263,24 @@ async function doBridgeTransaction_manual() {
  * and executeBridgeTokenTransaction so that they're able to send/execute their respective transactions on behalf 
  * of the user. 
  * 
+ * When using @web3-react or other popular frontend web3/metamask libraries, ethers-compatible Web3Provider instances 
+ * are usually retrievable; these instances have a `getSigner()` function which returns an ethers Signer instance, which 
+ * can then be used wherever needed.
+ * 
  * If your project maintains some sort of storage for contract approvals such that it's able to determine that an approval
  * transaction isn't necessary in a given context, then there's obviously no need to send an otherwise unnecessary
  * approval transaction.
  */
 async function doBridgeTransaction_magic() {
     // Obviously this should not be null in practice, but it is such here for the purposes of example documentation.
-    let signer: Signer = null; 
+    let signer: Signer = null; // when using a Provider from the ethers.js package, this can be [provider variable].getSigner()
     
     // get minimum desired output
     const { amountToReceive } = await SYNAPSE_BRIDGE.estimateBridgeTokenOutput({
-        tokenFrom:  TOKEN_IN,      // token to send from the source chain, in this case nUSD on Avalanche
-        chainIdTo:  CHAIN_OUT,     // Chain ID of the destination chain, in this case BSC
-        tokenTo:    TOKEN_OUT,     // Token to be received on the destination chain, in this case USDC
-        amountFrom: INPUT_AMOUNT,  // Amount of `tokenFrom` being sent
+        tokenFrom:  TOKEN_IN,          // token to send from the source chain, in this case nUSD on Avalanche
+        chainIdTo:  CHAIN_OUT,         // Chain ID of the destination chain, in this case BSC
+        tokenTo:    TOKEN_OUT,         // Token to be received on the destination chain, in this case USDC
+        amountFrom: INPUT_AMOUNT_WEI,  // Amount of `tokenFrom` being sent (in Wei)
     });
     
     try {
@@ -286,11 +311,11 @@ async function doBridgeTransaction_magic() {
         // NOTE: executeBridgeTokenTransaction performs the step of actually sending/broadcasting the signed
         // transaction on the source chain.
         let bridgeTxn: ContractTransaction = await SYNAPSE_BRIDGE.executeBridgeTokenTransaction({
-            tokenFrom:  TOKEN_IN,        // token to send from the source chain, in this case nUSD on Avalanche
-            chainIdTo:  CHAIN_OUT,       // Chain ID of the destination chain, in this case BSC
-            tokenTo:    TOKEN_OUT,       // Token to be received on the destination chain, in this case USDC
-            amountFrom: INPUT_AMOUNT,    // Amount of `tokenFrom` being sent
-            amountTo:   amountToReceive, // minimum desired amount of `tokenTo` to receive on the destination chain
+            tokenFrom:  TOKEN_IN,          // token to send from the source chain, in this case nUSD on Avalanche
+            chainIdTo:  CHAIN_OUT,         // Chain ID of the destination chain, in this case BSC
+            tokenTo:    TOKEN_OUT,         // Token to be received on the destination chain, in this case USDC
+            amountFrom: INPUT_AMOUNT_WEI,  // Amount of `tokenFrom` being sent (in Wei)
+            amountTo:   amountToReceive,   // minimum desired amount of `tokenTo` (in Wei) to receive on the destination chain
         }, signer);
 
         // Wait for at least one confirmation on the sending chain, this is an optional
